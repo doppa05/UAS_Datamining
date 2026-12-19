@@ -1,5 +1,5 @@
 """Streamlit: EDA dan hasil clustering ISPU DKI Jakarta.
-Data hasil dibuat oleh FP-DM-08-KODEPROGRAM.ipynb (hasil_cluster.csv, evaluasi_k.csv, perbandingan_model.csv)."""
+Data hasil dibuat oleh FP-DM-D-08-KODEPROGRAM.ipynb (hasil_cluster.csv, evaluasi_k.csv, perbandingan_model.csv)."""
 import pandas as pd
 import streamlit as st
 
@@ -10,7 +10,7 @@ URUT_KAT = ["BAIK", "SEDANG", "TIDAK SEHAT", "SANGAT TIDAK SEHAT", "BERBAHAYA"]
 
 @st.cache_data
 def muat():
-    raw = pd.read_csv("FP-DM-08-DATASET.csv", parse_dates=["tanggal"])
+    raw = pd.read_csv("FP-DM-D-08-DATASET.csv", parse_dates=["tanggal"])
     hasil = pd.read_csv("hasil_cluster.csv", parse_dates=["tanggal"])
     eval_k = pd.read_csv("evaluasi_k.csv")
     banding = pd.read_csv("perbandingan_model.csv", index_col=0)
