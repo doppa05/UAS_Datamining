@@ -41,7 +41,7 @@ with tab1:
     b.bar_chart(raw["critical"].value_counts())
 
     st.markdown("**Rata-rata sub-indeks polutan per tahun**")
-    st.line_chart(raw.groupby(raw.tanggal.dt.year)[FITUR + ["pm25"]].mean())
+    st.line_chart(raw.groupby(raw.tanggal.dt.year.astype(str))[FITUR + ["pm25"]].mean())
     st.info("Mulai 2021 O3 turun tajam, SO2 dan NO2 naik, dan PM2.5 baru tercatat: indikasi perubahan metode "
             "perhitungan ISPU. Karena itu clustering hanya memakai data 2010–2020.")
 
@@ -96,7 +96,7 @@ with tab4:
 
     a, b = st.columns(2)
     a.markdown("**Proporsi cluster per tahun**")
-    a.bar_chart(pd.crosstab(h.tanggal.dt.year, h.nama_cluster, normalize="index"))
+    a.bar_chart(pd.crosstab(h.tanggal.dt.year.astype(str), h.nama_cluster, normalize="index"))
     b.markdown("**Proporsi cluster per bulan**")
     b.bar_chart(pd.crosstab(h.tanggal.dt.month, h.nama_cluster, normalize="index"))
 
